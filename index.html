@@ -224,6 +224,18 @@ body #editor #typeShelf{padding-bottom:6px}
 @media(max-width:380px){body header>img{display:none}body header{gap:4px;padding:0 8px}body #toolbar button{width:32px;height:34px}body #textPanel #swatches button{width:20px;height:20px}}
 @media(max-width:335px){body h1{font-size:16px}body header{padding:0 5px}}
 @media(max-width:760px) and (max-height:460px){body section,body.edit section{position:relative;height:75dvh}}
+body #account #badge>.avatar{display:block}
+body #account #badge{display:flex}
+@media(min-width:761px) and (max-width:1070px){body h1{font-size:clamp(22px,3.15vw,30px)}body h1 span{display:inline}}
+@media(max-width:510px){
+ body header{gap:6px;padding:0 10px}
+ body header>img{display:block;width:26px}
+ body header h1{font-size:16px;line-height:1.04;letter-spacing:-.035em}
+ body header h1 span{display:block}
+ body header #prefs{margin-left:auto;gap:5px}
+ body header :is(#themeSwitch,#language,#account,#clear){flex:none;width:34px;padding:0}
+}
+@media(max-width:350px){body header{padding:0 6px;gap:4px}body header h1{font-size:14px}body header>img{width:22px}body header :is(#themeSwitch,#language,#account,#clear){width:32px}}
 </style>
 <header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2NiYjRmZiIvPjxwYXRoIGZpbGw9IiMxMDEwMTAiIGQ9Ik02IDlIMTBMMTIgNkgyMEwyMiA5SDI2UTI5IDkgMjkgMTJWMjNRMjkgMjYgMjYgMjZINlEzIDI2IDMgMjNWMTJRMyA5IDYgOVoiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE3IiByPSI2IiBmaWxsPSIjY2JiNGZmIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNyIgcj0iMyIgZmlsbD0iIzEwMTAxMCIvPjxjaXJjbGUgY3g9IjI1IiBjeT0iMTMiIHI9IjEuNSIgZmlsbD0iI2NiYjRmZiIvPjwvc3ZnPgo=" width="40"><h1>Превью <span>Instagram</span></h1><div id="prefs"><button id="themeSwitch" aria-label="Светлая тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path id="moon" d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg></button><button id="language" aria-label="Switch to English">RU</button></div><button id="account" aria-label="Мой профиль" aria-haspopup="dialog"><span id="badge"></span><span>Мой профиль</span></button><button aria-label="Сбросить" id="clear" data-tip="Сбросить" data-i="reset"></button></header>
 <main><section><nav id="tabs"><button data-i="post">Пост</button><button data-i="reel">Reels</button><button data-i="story">Сторис</button><button data-i="grid">Профиль</button></nav>
@@ -762,6 +774,7 @@ function setTheme(i){
 function initStudio(){
  document.querySelectorAll('button[data-tip]').forEach(el=>el.setAttribute('aria-label',el.dataset.tip))
  document.querySelectorAll('body *,title').forEach(el=>{
+  if(el.id==='themeSwitch')return
   if(!['TEXTAREA','SCRIPT','STYLE'].includes(el.tagName))for(const n of el.childNodes){
    const v=n.nodeValue
    if(v&&Object.hasOwn(en,v.trim()))labels.push(()=>n.nodeValue=tr(v))
